@@ -43,14 +43,11 @@ _PYDANTIC_MAJOR_VERSION = int(pydantic.__version__.split(".")[0])
 # Taken from `Pydantic` PR to keep `Pydantic` version lower than 1.10.0:
 # https://github.com/pydantic/pydantic/pull/3473
 def _to_pascal(string: str) -> str:
-    return "".join(word.capitalize() for word in string.split("_"))
+    pass
 
 
 def _to_camel(string: str) -> str:
-    if len(string) >= 1:
-        pascal_string = _to_pascal(string)
-        return pascal_string[0].lower() + pascal_string[1:]
-    return string.lower()
+    pass
 
 
 # In the end of those checks, we must have the following variables:
@@ -88,7 +85,7 @@ class BasePixivpyModel(BaseModel):
         # only for `pydantic==1.x.x` versions
         @classmethod
         def model_validate(cls, obj: Any) -> Self:  # type: ignore[override]
-            return cls.parse_obj(obj)
+            pass
 
     def __getitem__(self, item: str) -> Any:
         # Allow to access fields using `[]` syntax for backward compatibility
